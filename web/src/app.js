@@ -3,6 +3,7 @@ const express = require('express');
 const session = require('express-session');
 const routes = require('./routes');
 const apiRoutes = require('./routes/api');
+const usuarioModel = require('./models/usuario.model');
 
 const app = express();
 const PUERTO = 3000;
@@ -36,6 +37,14 @@ app.use((error, req, res, next) => {
   res.status(500).send('Ocurrió un error en el servidor');
 });
 
-app.listen(PUERTO, '0.0.0.0', () => {
-  console.log(`Web escuchando en el puerto ${PUERTO}`);
+async function iniciar() {
+  await usuarioModel.asegurarAdminPorDefecto();
+  app.listen(PUERTO, '0.0.0.0', () => {
+    console.log(`Web escuchando en el puerto ${PUERTO}`);
+  });
+}
+
+iniciar().catch((error) => {
+  console.error('No se pudo iniciar la aplicación:', error);
+  process.exit(1);
 });
