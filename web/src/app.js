@@ -2,6 +2,7 @@ const path = require('path');
 const express = require('express');
 const session = require('express-session');
 const routes = require('./routes');
+const apiRoutes = require('./routes/api');
 
 const app = express();
 const PUERTO = 3000;
@@ -11,6 +12,7 @@ app.set('views', path.join(__dirname, 'views'));
 
 app.use(express.urlencoded({ extended: false }));
 app.use(express.static(path.join(__dirname, 'public')));
+app.use('/api', express.json(), apiRoutes);
 app.use(
   session({
     secret: process.env.SESSION_SECRET,

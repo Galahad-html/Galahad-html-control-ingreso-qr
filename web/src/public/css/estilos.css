@@ -138,3 +138,6 @@ a.btn { text-decoration: none; display: inline-block; }
   gap: 16px;
 }
 .paneles h2 { margin-top: 0; font-size: 18px; }
+
+.exito { background: #dcfce7; color: #166534; padding: 10px; border-radius: 6px; }
+.formulario small { color: #6b7280; }

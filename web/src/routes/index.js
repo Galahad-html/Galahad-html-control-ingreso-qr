@@ -5,6 +5,7 @@ const asistenciaController = require('../controllers/asistencia.controller');
 const trabajadorController = require('../controllers/trabajador.controller');
 const reporteController = require('../controllers/reporte.controller');
 const { requiereLogin, requiereRol } = require('../middlewares/auth');
+const configuracionController = require('../controllers/configuracion.controller');
 
 const router = express.Router();
 
@@ -34,5 +35,7 @@ router.get('/trabajadores/:id/qr', soloGestion, atrapar(trabajadorController.mos
 router.get('/reportes', requiereLogin, atrapar(reporteController.mostrar));
 router.get('/reportes/excel', requiereLogin, atrapar(reporteController.exportarExcel));
 router.get('/reportes/pdf', requiereLogin, atrapar(reporteController.exportarPdf));
+router.get('/configuracion', requiereLogin, requiereRol('admin'), atrapar(configuracionController.mostrar));
+router.post('/configuracion', requiereLogin, requiereRol('admin'), atrapar(configuracionController.guardar));
 
 module.exports = router;

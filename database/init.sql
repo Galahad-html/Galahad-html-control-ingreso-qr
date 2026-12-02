@@ -61,7 +61,15 @@ CREATE TABLE asistencias (
   INDEX idx_asistencias_fecha (fecha)
 ) ENGINE=InnoDB;
 
+-- -----------------------------------------------------
+-- Configuración general del sistema
+-- -----------------------------------------------------
+CREATE TABLE configuracion (
+  clave VARCHAR(50) PRIMARY KEY,
+  valor VARCHAR(100) NOT NULL
+) ENGINE=InnoDB;
 
+INSERT INTO configuracion (clave, valor) VALUES ('tolerancia_minutos', '5');
 -- Datos de prueba
 
 INSERT INTO puertas (nombre) VALUES ('Puerta N°1'), ('Puerta N°2');

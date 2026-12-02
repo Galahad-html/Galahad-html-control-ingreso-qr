@@ -59,6 +59,14 @@ async function cambiarEstado(id, activo) {
   await db.query('UPDATE trabajadores SET activo = ? WHERE id = ?', [activo, id]);
 }
 
+async function buscarPorQr(codigoQr) {
+  const [filas] = await db.query(
+    'SELECT id, nombres, apellidos FROM trabajadores WHERE codigo_qr = ? AND activo = 1',
+    [codigoQr]
+  );
+  return filas[0] || null;
+}
+
 module.exports = {
   listarTodos,
   listarActivos,
@@ -68,4 +76,5 @@ module.exports = {
   crear,
   actualizar,
   cambiarEstado,
+  buscarPorQr,
 };

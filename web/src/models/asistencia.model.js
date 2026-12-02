@@ -124,4 +124,34 @@ async function resumenPorTrabajador({ desde, hasta, trabajadorId, area } = {}) {
   return filas;
 }
 
-module.exports = { listar, resumenDelDia, rankingTardanzaMes, ultimasDelDia, resumenPorTrabajador };
+/**
+ * Registra la entrada del día usando la fecha y hora del SERVIDOR (MySQL).
+ * Tardanza: si el retraso supera la tolerancia, se cuentan todos los minutos
+ * desde la hora oficial; si no, es 0.
+ * Devuelve { hora_entrada, minutos_tardanza }, o null si ya tenía registro hoy.
+ */
+async function registrarEntrada(trabajadorId, puertaId, toleranciaMinutos) {
+  const [resultado] = await db.query(
+    `INSERT IGNORE INTO asistencias
+       (trabajador_id, puerta_id, fecha, hora_entrada, minutos_tardanza)
+     SELECT t.id, ?, CURDATE(), CURTIME(),
+            CASE
+              WHEN TIME_TO_SEC(CURTIME()) - TIME_TO_SEC(t.hora_entrada_oficial) > ? * 60
+              THEN FLOOR((TIME_TO_SEC(CURTIME()) - TIME_TO_SEC(t.hora_entrada_oficial)) / 60)
+              ELSE 0
+            END
+     FROM trabajadores t
+     WHERE t.id = ?`,
+    [puertaId, toleranciaMinutos, trabajadorId]
+  );
+
+  if (resultado.affectedRows === 0) return null;
+
+  const [[fila]] = await db.query(
+    'SELECT hora_entrada, minutos_tardanza FROM asistencias WHERE id = ?',
+    [resultado.insertId]
+  );
+  return fila;
+}
+
+module.exports = { listar, resumenDelDia, rankingTardanzaMes, ultimasDelDia, resumenPorTrabajador, registrarEntrada };

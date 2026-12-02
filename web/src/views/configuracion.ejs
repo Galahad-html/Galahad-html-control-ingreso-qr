@@ -1,0 +1,20 @@
+<%- include('layout/header') %>
+
+<h1>Configuración</h1>
+
+<section class="tarjeta tarjeta--formulario">
+  <% if (error) { %><p class="alerta"><%= error %></p><% } %>
+  <% if (guardado) { %><p class="exito">Configuración guardada</p><% } %>
+
+  <form action="/configuracion" method="POST" class="formulario">
+    <label for="tolerancia">Tolerancia de ingreso (minutos)</label>
+    <input type="number" id="tolerancia" name="tolerancia" min="0" max="120"
+           value="<%= tolerancia %>" required>
+    <small>Si el trabajador llega dentro de este margen, no cuenta como tardanza.
+      Si lo supera, se cuentan todos los minutos desde su hora oficial.</small>
+
+    <button type="submit" class="btn">Guardar</button>
+  </form>
+</section>
+
+<%- include('layout/footer') %>

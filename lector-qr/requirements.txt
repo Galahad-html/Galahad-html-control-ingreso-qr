@@ -2,3 +2,6 @@ opencv-python
 mysql-connector-python
 python-dotenv
 qrcode[pil]
+opencv-python==4.10.0.84
+requests
+python-dotenv
